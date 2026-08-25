@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Método Netflix | Capacitación Digital Profesional</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Outfit & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        deepBlack: '#070707',
+                        darkCard: '#121212',
+                        netflixRed: '#E50914',
+                        premiumGold: '#F5C542',
+                        softWhite: '#F5F5F5',
+                    },
+                    fontFamily: {
+                        outfit: ['Outfit', 'sans-serif'],
+                        poppins: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #070707;
+            color: #F5F5F5;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #FF1E2A 0%, #F5C542 50%, #FF8A00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 10px rgba(229, 9, 20, 0.3));
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #E50914 0%, #b20710 100%);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-gradient::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.15);
+            transform: rotate(45deg) translate(-100%, 0);
+            transition: transform 0.6s ease-in-out;
+        }
+        .btn-gradient:hover::after {
+            transform: rotate(45deg) translate(100%, 0);
+        }
+        .btn-gradient:hover {
+            background: linear-gradient(135deg, #ff0a16 0%, #d40813 100%);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 35px -5px rgba(229, 9, 20, 0.6);
+        }
+        .glass-card {
+            background: rgba(18, 18, 18, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(245, 197, 66, 0.18);
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+        }
+        .glass-card:hover {
+            border-color: rgba(245, 197, 66, 0.4);
+            box-shadow: 0 25px 50px -12px rgba(229, 9, 20, 0.25);
+        }
+        .hero-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(229, 9, 20, 0.28) 0%, rgba(7, 7, 7, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(40px);
+        }
+        .gold-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(245, 197, 66, 0.15) 0%, rgba(7, 7, 7, 0) 70%);
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(50px);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .floating-element {
+            animation: float 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-deepBlack text-softWhite antialiased selection:bg-netflixRed selection:text-white">
+
+    <div class="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-red-950 via-netflixRed to-red-950 border-b border-premiumGold/40 text-white text-xs sm:text-sm py-2 px-4 text-center font-semibold shadow-2xl">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-6">
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-fire text-premiumGold animate-bounce"></i> <strong>PROMOCIÓN ESPECIAL HOY</strong></span>
+            <span class="line-through opacity-75">Precio normal: S/120</span>
+            <span class="bg-premiumGold text-deepBlack px-2.5 py-0.5 rounded-full font-extrabold shadow-md animate-pulse">🔥 HOY SOLO: S/40</span>
+            <span class="hidden md:inline text-premiumGold/90">⏰ Cupos limitados</span>
+        </div>
+    </div>
+
+    <!-- Espaciador para la barra fija -->
+    <div class="h-10 sm:h-11"></div>
+
+    <section class="relative min-h-[92vh] flex items-center justify-center pt-8 pb-16 px-4 overflow-hidden">
+        <div class="hero-glow top-10 left-1/2 -translate-x-1/2 md:left-1/4"></div>
+        <div class="gold-glow bottom-5 right-10"></div>
+
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            
+            <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-darkCard border border-premiumGold/40 text-premiumGold text-xs font-bold tracking-wider uppercase shadow-lg shadow-netflixRed/10">
+                    <i class="fa-solid fa-bolt text-premiumGold"></i> Capacitación 100% Práctica y Verificada
+                </div>
+                
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
+                    Domina el <span class="gradient-text">Método Netflix</span> Paso a Paso
+                </h1>
+                
+                <p class="text-base sm:text-lg text-gray-300 font-normal max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    Aprende desde cero con una explicación sumamente detallada, guías paso a paso y acompañamiento personalizado durante todo el proceso.
+                </p>
+
+                <!-- Precios y Ahorro -->
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 p-4 rounded-2xl glass-card border border-premiumGold/30">
+                    <div>
+                        <span class="text-gray-400 text-xs block uppercase font-medium">Precio regular</span>
+                        <span class="text-2xl font-bold text-gray-400 line-through">S/120</span>
+                    </div>
+                    <div class="hidden sm:block text-gray-600 text-3xl font-light">|</div>
+                    <div>
+                        <span class="text-premiumGold text-xs font-extrabold uppercase tracking-wider block">Inversión única hoy</span>
+                        <span class="text-3xl sm:text-5xl font-black text-white">S/40</span>
+                    </div>
+                    <div class="bg-netflixRed/25 border border-netflixRed/60 text-netflixRed px-3 py-1.5 rounded-xl text-xs font-bold animate-pulse shadow-lg">
+                        🔥 ¡Ahorra S/80!
+                    </div>
+                </div>
+
+                <!-- Contador Regresivo -->
+                <div class="p-3.5 bg-darkCard/95 rounded-2xl border border-premiumGold/30 max-w-md mx-auto lg:mx-0 shadow-2xl">
+                    <p class="text-xs text-gray-300 mb-1.5 font-semibold text-center flex items-center justify-center gap-1.5">
+                        <i class="fa-regular fa-clock text-premiumGold"></i> Esta promoción expira en:
+                    </p>
+                    <div id="countdown" class="flex justify-center gap-4 text-center">
+                        <div class="bg-deepBlack/80 px-3 py-1.5 rounded-xl border border-white/10">
+                            <span id="hours" class="text-2xl font-black text-premiumGold">05</span>
+                            <span class="text-[9px] text-gray-400 block uppercase font-bold tracking-widest">Horas</span>
+                        </div>
+                        <span class="text-2xl font-black text-premiumGold self-center">:</span>
+                        <div class="bg-deepBlack/80 px-3 py-1.5 rounded-xl border border-white/10">
+                            <span id="minutes" class="text-2xl font-black text-premiumGold">42</span>
+                            <span class="text-[9px] text-gray-400 block uppercase font-bold tracking-widest">Min</span>
+                        </div>
+                        <span class="text-2xl font-black text-premiumGold self-center">:</span>
+                        <div class="bg-deepBlack/80 px-3 py-1.5 rounded-xl border border-white/10">
+                            <span id="seconds" class="text-2xl font-black text-premiumGold">19</span>
+                            <span class="text-[9px] text-gray-400 block uppercase font-bold tracking-widest">Seg</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones de Acción -->
+                <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+                    <a href="https://wa.me/51927501546?text=Hola,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20M%C3%A9todo%20Netflix%20a%20S/40." target="_blank" class="btn-gradient text-white font-extrabold text-base sm:text-lg px-8 py-4 rounded-2xl shadow-2xl flex items-center justify-center gap-3 text-center border border-premiumGold/30">
+                        <i class="fa-solid fa-rocket text-xl"></i> 🚀 QUIERO ACCEDER AHORA
+                    </a>
+                </div>
+            </div>
+
+            <!-- Columna Derecha: Imagen Hero (hero.png.png) con efecto flotante -->
+            <div class="lg:col-span-6 relative flex justify-center">
+                <div class="relative w-full max-w-lg floating-element">
+                    <div class="absolute -inset-2 bg-gradient-to-r from-netflixRed via-premiumGold to-netflixRed rounded-3xl blur-xl opacity-50 animate-pulse"></div>
+                    
+                    <div class="relative glass-card rounded-3xl p-4 sm:p-5 shadow-2xl overflow-hidden border-2 border-premiumGold/40 text-center bg-darkCard">
+                        <img src="hero.png.png" 
+                             alt="Método Netflix Capacitación Digital" 
+                             class="w-full h-auto rounded-2xl object-cover shadow-2xl transition-transform duration-500 hover:scale-[1.02]" 
+                             style="image-rendering: high-quality;"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/161616/F5C542?text=Metodo+Netflix+Hero';">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <hr class="border-white/10 max-w-7xl mx-auto">
+
+    <section class="py-20 px-4 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                <span class="text-premiumGold text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full bg-darkCard border border-premiumGold/30 shadow-md">Módulos Detallados</span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">¿Qué <span class="gradient-text">Incluye</span> la Capacitación?</h2>
+                <p class="text-gray-300 text-base sm:text-lg">Todo lo que necesitas dominar explicado paso a paso, sin rodeos y directo al grano.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card p-7 rounded-3xl transition-all duration-300 hover:-translate-y-2 group border border-white/10">
+                    <div class="w-14 h-14 rounded-2xl bg-netflixRed/20 text-netflixRed flex items-center justify-center text-2xl mb-5 border border-netflixRed/40 group-hover:bg-netflixRed group-hover:text-white transition-all shadow-lg">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white group-hover:text-premiumGold transition-colors">Video detallado paso a paso</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Instrucciones visuales sumamente claras para que no te pierdas ningún detalle del proceso completo.</p>
+                </div>
+
+                <div class="glass-card p-7 rounded-3xl transition-all duration-300 hover:-translate-y-2 group border border-white/10">
+                    <div class="w-14 h-14 rounded-2xl bg-premiumGold/20 text-premiumGold flex items-center justify-center text-2xl mb-5 border border-premiumGold/40 group-hover:bg-premiumGold group-hover:text-deepBlack transition-all shadow-lg">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white group-hover:text-premiumGold transition-colors">Explicación desde cero</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Diseñado para cualquier nivel, sin importar si estás empezando por primera vez en este mundo digital.</p>
+                </div>
+
+                <div class="glass-card p-7 rounded-3xl transition-all duration-300 hover:-translate-y-2 group border border-white/10">
+                    <div class="w-14 h-14 rounded-2xl bg-netflixRed/20 text-netflixRed flex items-center justify-center text-2xl mb-5 border border-netflixRed/40 group-hover:bg-netflixRed group-hover:text-white transition-all shadow-lg">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white group-hover:text-premiumGold transition-colors">Guía de inicio a fin</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Una hoja de ruta exacta para aplicar todo el conocimiento adquirido de manera estructurada.</p>
+                </div>
+
+                <div class="glass-card p-7 rounded-3xl transition-all duration-300 hover:-translate-y-2 group border border-white/10">
+                    <div class="w-14 h-14 rounded-2xl bg-premiumGold/20 text-premiumGold flex items-center justify-center text-2xl mb-5 border border-premiumGold/40 group-hover:bg-premiumGold group-hover:text-deepBlack transition-all shadow-lg">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white group-hover:text-premiumGold transition-colors">Soporte y dudas resueltas</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Acompañamiento personalizado durante el proceso para ayudarte cuando más lo necesites.</p>
+                </div>
+
+                <div class="glass-card p-7 rounded-3xl transition-all duration-300 hover:-translate-y-2 group border border-white/10">
+                    <div class="w-14 h-14 rounded-2xl bg-netflixRed/20 text-netflixRed flex items-center justify-center text-2xl mb-5 border border-netflixRed/40 group-hover:bg-netflixRed group-hover:text-white transition-all shadow-lg">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white group-hover:text-premiumGold transition-colors">Método para obtener cuentas</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Metodología precisa explicada de forma sumamente sencilla y 100% práctica.</p>
+                </div>
+
+                <div class="glass-card p-7 rounded-3xl transition-all duration-300 hover:-translate-y-2 group border border-white/10">
+                    <div class="w-14 h-14 rounded-2xl bg-premiumGold/20 text-premiumGold flex items-center justify-center text-2xl mb-5 border border-premiumGold/40 group-hover:bg-premiumGold group-hover:text-deepBlack transition-all shadow-lg">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 text-white group-hover:text-premiumGold transition-colors">Cuentas autopagables</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Aprende a identificar y gestionar cuentas de manera óptima, profesional y segura.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4">
+        <div class="max-w-5xl mx-auto glass-card rounded-3xl p-8 sm:p-12 border-2 border-premiumGold/30 shadow-2xl">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="text-premiumGold text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-darkCard border border-premiumGold/20">Resultados Prácticos</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">Lo que <span class="gradient-text">Aprenderás</span> en Detalle</h2>
+                <p class="text-gray-300 text-sm">Metodología limpia, ordenada y diseñada para generar resultados rápidos.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-darkCard/80 border border-white/10 shadow-md">
+                    <i class="fa-solid fa-circle-check text-premiumGold text-xl mt-0.5"></i>
+                    <span class="text-sm font-semibold text-gray-200">Cómo iniciar correctamente desde el primer minuto sin errores.</span>
+                </div>
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-darkCard/80 border border-white/10 shadow-md">
+                    <i class="fa-solid fa-circle-check text-premiumGold text-xl mt-0.5"></i>
+                    <span class="text-sm font-semibold text-gray-200">Cómo aplicar el método paso a paso sin confusiones.</span>
+                </div>
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-darkCard/80 border border-white/10 shadow-md">
+                    <i class="fa-solid fa-circle-check text-premiumGold text-xl mt-0.5"></i>
+                    <span class="text-sm font-semibold text-gray-200">Cómo obtener cuentas de forma estructurada y segura.</span>
+                </div>
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-darkCard/80 border border-white/10 shadow-md">
+                    <i class="fa-solid fa-circle-check text-premiumGold text-xl mt-0.5"></i>
+                    <span class="text-sm font-semibold text-gray-200">Cómo identificar cuentas autopagables con total éxito.</span>
+                </div>
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-darkCard/80 border border-white/10 shadow-md">
+                    <i class="fa-solid fa-circle-check text-premiumGold text-xl mt-0.5"></i>
+                    <span class="text-sm font-semibold text-gray-200">Cómo aprovechar al máximo el potencial del sistema.</span>
+                </div>
+                <div class="flex items-start gap-4 p-4 rounded-2xl bg-darkCard/80 border border-white/10 shadow-md">
+                    <i class="fa-solid fa-circle-check text-premiumGold text-xl mt-0.5"></i>
+                    <span class="text-sm font-semibold text-gray-200">Cómo resolver cualquier inconveniente rápidamente.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 bg-darkCard/40">
+        <div class="max-w-4xl mx-auto">
+            <div class="relative glass-card rounded-3xl p-8 sm:p-12 border-2 border-premiumGold/50 shadow-2xl overflow-hidden text-center space-y-8">
+                <div class="absolute -top-16 -right-16 w-48 h-48 bg-netflixRed/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-16 -left-16 w-48 h-48 bg-premiumGold/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                <span class="bg-netflixRed text-white text-xs font-black px-5 py-2 rounded-full uppercase tracking-widest inline-block shadow-lg animate-pulse">
+                    🔥 Oferta Especial por Tiempo Limitado
+                </span>
+
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
+                    🎁 Todo lo que <span class="gradient-text">Recibirás Hoy</span>
+                </h2>
+
+                <!-- Lista de Valor -->
+                <div class="max-w-lg mx-auto text-left bg-darkCard/90 p-7 rounded-2xl border border-premiumGold/30 space-y-3.5 text-sm shadow-xl">
+                    <div class="flex items-center gap-3 font-medium"><i class="fa-solid fa-check text-premiumGold text-lg"></i> Método Netflix completo paso a paso</div>
+                    <div class="flex items-center gap-3 font-medium"><i class="fa-solid fa-check text-premiumGold text-lg"></i> Video detallado de alta definición</div>
+                    <div class="flex items-center gap-3 font-medium"><i class="fa-solid fa-check text-premiumGold text-lg"></i> Guía desde cero garantizada</div>
+                    <div class="flex items-center gap-3 font-medium"><i class="fa-solid fa-check text-premiumGold text-lg"></i> Soporte VIP para resolver dudas</div>
+                    <div class="flex items-center gap-3 font-semibold text-premiumGold"><i class="fa-solid fa-gift text-premiumGold text-lg"></i> Bono Exclusivo: Método Max</div>
+                    <div class="flex items-center gap-3 font-semibold text-premiumGold"><i class="fa-solid fa-gift text-premiumGold text-lg"></i> Bono Exclusivo: Método Disney+</div>
+                    <div class="flex items-center gap-3 font-semibold text-premiumGold"><i class="fa-solid fa-gift text-premiumGold text-lg"></i> Bono Exclusivo: Método Spotify</div>
+                    <div class="flex items-center gap-3 font-semibold text-premiumGold"><i class="fa-solid fa-gift text-premiumGold text-lg"></i> Bono Exclusivo: Método Crunchyroll</div>
+                </div>
+
+                <!-- Precios -->
+                <div class="py-2">
+                    <span class="text-gray-400 text-sm block">Valor real en el mercado: <span class="line-through text-gray-400 font-bold">S/120</span></span>
+                    <div class="text-5xl sm:text-6xl font-black text-white mt-2 tracking-tight">
+                        S/40 <span class="text-xs text-premiumGold font-black uppercase tracking-widest block mt-1">Pago Único • Acceso de por vida</span>
+                    </div>
+                </div>
+
+                <!-- Botón de Acción Principal -->
+                <div class="pt-2">
+                    <a href="https://wa.me/51927501546?text=Hola,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20M%C3%A9todo%20Netflix%20a%20S/40." target="_blank" class="btn-gradient text-white font-extrabold text-lg px-12 py-5 rounded-2xl shadow-2xl inline-flex items-center justify-center gap-3 w-full sm:w-auto border border-premiumGold/40">
+                        <i class="fa-solid fa-rocket text-xl"></i> 🚀 QUIERO ACCEDER AHORA MISMO
+                    </a>
+                    <div class="mt-4 flex items-center justify-center gap-2 text-xs text-gray-300 font-medium">
+                        <i class="fa-solid fa-shield-cat text-premiumGold text-base"></i> Transacción 100% segura y acceso inmediato
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 bg-deepBlack relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-darkCard/30 via-transparent to-deepBlack pointer-events-none"></div>
+        <div class="max-w-5xl mx-auto relative z-10 space-y-12">
+            
+            <div class="text-center space-y-3">
+                <span class="text-premiumGold text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full bg-darkCard border border-premiumGold/30 shadow-md">
+                    Regalos de Hoy
+                </span>
+                <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
+                    🎁 Bonos Exclusivos <span class="gradient-text">Incluidos</span>
+                </h2>
+                <p class="text-gray-300 text-sm sm:text-base max-w-xl mx-auto">
+                    Accede hoy y recibe completamente gratis los siguientes métodos adicionales especializados.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Tarjeta 1: Método Max -->
+                <div class="glass-card p-6 rounded-3xl border border-white/10 hover:border-netflixRed/60 transition-all duration-300 hover:-translate-y-2 shadow-2xl flex flex-col items-center text-center group bg-[#111]">
+                    <div class="w-24 h-24 mb-5 rounded-2xl bg-darkCard border border-white/15 flex items-center justify-center group-hover:border-netflixRed transition-all p-4 shadow-xl overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-600/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <img src="max.png.png" alt="Método Max" class="max-h-full max-w-full object-contain mx-auto transition-transform duration-300 group-hover:scale-110" style="image-rendering: high-quality;" onerror="this.onerror=null; this.src='https://placehold.co/100x100/161616/FFFFFF?text=Max';">
+                    </div>
+                    <span class="text-[10px] uppercase font-black tracking-widest text-netflixRed mb-1.5 bg-netflixRed/15 px-2.5 py-0.5 rounded-full">Bono #1 Gratuito</span>
+                    <h3 class="text-lg font-bold text-white group-hover:text-premiumGold transition-colors">✓ Método Max</h3>
+                </div>
+
+                <!-- Tarjeta 2: Método Disney+ -->
+                <div class="glass-card p-6 rounded-3xl border border-white/10 hover:border-netflixRed/60 transition-all duration-300 hover:-translate-y-2 shadow-2xl flex flex-col items-center text-center group bg-[#111]">
+                    <div class="w-24 h-24 mb-5 rounded-2xl bg-darkCard border border-white/15 flex items-center justify-center group-hover:border-netflixRed transition-all p-4 shadow-xl overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-400/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <img src="disney.png.png" alt="Método Disney+" class="max-h-full max-w-full object-contain mx-auto transition-transform duration-300 group-hover:scale-110" style="image-rendering: high-quality;" onerror="this.onerror=null; this.src='https://placehold.co/100x100/161616/FFFFFF?text=Disney+';">
+                    </div>
+                    <span class="text-[10px] uppercase font-black tracking-widest text-netflixRed mb-1.5 bg-netflixRed/15 px-2.5 py-0.5 rounded-full">Bono #2 Gratuito</span>
+                    <h3 class="text-lg font-bold text-white group-hover:text-premiumGold transition-colors">✓ Método Disney+</h3>
+                </div>
+
+                <!-- Tarjeta 3: Método Spotify -->
+                <div class="glass-card p-6 rounded-3xl border border-white/10 hover:border-netflixRed/60 transition-all duration-300 hover:-translate-y-2 shadow-2xl flex flex-col items-center text-center group bg-[#111]">
+                    <div class="w-24 h-24 mb-5 rounded-2xl bg-darkCard border border-white/15 flex items-center justify-center group-hover:border-netflixRed transition-all p-4 shadow-xl overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-green-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <img src="spotify.png.png" alt="Método Spotify" class="max-h-full max-w-full object-contain mx-auto transition-transform duration-300 group-hover:scale-110" style="image-rendering: high-quality;" onerror="this.onerror=null; this.src='https://placehold.co/100x100/161616/FFFFFF?text=Spotify';">
+                    </div>
+                    <span class="text-[10px] uppercase font-black tracking-widest text-netflixRed mb-1.5 bg-netflixRed/15 px-2.5 py-0.5 rounded-full">Bono #3 Gratuito</span>
+                    <h3 class="text-lg font-bold text-white group-hover:text-premiumGold transition-colors">✓ Método Spotify</h3>
+                </div>
+
+                <!-- Tarjeta 4: Método Crunchyroll -->
+                <div class="glass-card p-6 rounded-3xl border border-white/10 hover:border-netflixRed/60 transition-all duration-300 hover:-translate-y-2 shadow-2xl flex flex-col items-center text-center group bg-[#111]">
+                    <div class="w-24 h-24 mb-5 rounded-2xl bg-darkCard border border-white/15 flex items-center justify-center group-hover:border-netflixRed transition-all p-4 shadow-xl overflow-hidden relative">
+                        <div class="absolute inset-0 bg-gradient-to-br from-orange-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <img src="crunchyroll.png.png" alt="Método Crunchyroll" class="max-h-full max-w-full object-contain mx-auto transition-transform duration-300 group-hover:scale-110" style="image-rendering: high-quality;" onerror="this.onerror=null; this.src='https://placehold.co/100x100/161616/FFFFFF?text=Crunchyroll';">
+                    </div>
+                    <span class="text-[10px] uppercase font-black tracking-widest text-netflixRed mb-1.5 bg-netflixRed/15 px-2.5 py-0.5 rounded-full">Bono #4 Gratuito</span>
+                    <h3 class="text-lg font-bold text-white group-hover:text-premiumGold transition-colors">✓ Método Crunchyroll</h3>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-20 px-4">
+        <div class="max-w-3xl mx-auto space-y-8">
+            <div class="text-center space-y-3">
+                <span class="text-premiumGold text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-darkCard border border-premiumGold/30">Dudas Comunes</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold">Preguntas <span class="gradient-text">Frecuentes</span></h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="glass-card rounded-2xl border border-white/10 overflow-hidden shadow-lg">
+                    <button class="faq-btn w-full p-5 text-left font-semibold flex justify-between items-center text-sm sm:text-base focus:outline-none hover:bg-white/5 transition-colors">
+                        <span>¿Cuándo recibo el acceso a la capacitación?</span>
+                        <i class="fa-solid fa-chevron-down text-premiumGold transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-sm text-gray-300 leading-relaxed border-t border-white/5 pt-3">
+                        El acceso al contenido y a todos los bonos es inmediato una vez confirmado tu pago. Te entregaremos todo directamente para que empieces hoy mismo.
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl border border-white/10 overflow-hidden shadow-lg">
+                    <button class="faq-btn w-full p-5 text-left font-semibold flex justify-between items-center text-sm sm:text-base focus:outline-none hover:bg-white/5 transition-colors">
+                        <span>¿Necesito tener experiencia previa?</span>
+                        <i class="fa-solid fa-chevron-down text-premiumGold transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-sm text-gray-300 leading-relaxed border-t border-white/5 pt-3">
+                        No necesitas experiencia previa. La capacitación está diseñada paso a paso desde cero, con explicaciones sencillas y prácticas aptas para cualquier persona.
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl border border-white/10 overflow-hidden shadow-lg">
+                    <button class="faq-btn w-full p-5 text-left font-semibold flex justify-between items-center text-sm sm:text-base focus:outline-none hover:bg-white/5 transition-colors">
+                        <span>¿Tendré soporte si me surge alguna duda?</span>
+                        <i class="fa-solid fa-chevron-down text-premiumGold transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-sm text-gray-300 leading-relaxed border-t border-white/5 pt-3">
+                        Sí. Cuentas con acompañamiento y soporte dedicado para ayudarte a resolver cualquier duda que tengas durante todo el proceso.
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl border border-white/10 overflow-hidden shadow-lg">
+                    <button class="faq-btn w-full p-5 text-left font-semibold flex justify-between items-center text-sm sm:text-base focus:outline-none hover:bg-white/5 transition-colors">
+                        <span>¿Los bonos vienen incluidos en el precio?</span>
+                        <i class="fa-solid fa-chevron-down text-premiumGold transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-sm text-gray-300 leading-relaxed border-t border-white/5 pt-3">
+                        Sí, todos los bonos mencionados (Método Max, Disney+, Spotify y Crunchyroll) vienen incluidos sin ningún costo adicional con tu acceso de hoy.
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl border border-white/10 overflow-hidden shadow-lg">
+                    <button class="faq-btn w-full p-5 text-left font-semibold flex justify-between items-center text-sm sm:text-base focus:outline-none hover:bg-white/5 transition-colors">
+                        <span>¿Cómo realizo el pago y accedo?</span>
+                        <i class="fa-solid fa-chevron-down text-premiumGold transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content hidden px-5 pb-5 text-sm text-gray-300 leading-relaxed border-t border-white/5 pt-3">
+                        Tras realizar tu inscripción por S/40, recibirás las indicaciones y los accesos de forma rápida y segura a través de nuestro canal oficial de atención por WhatsApp.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-4 relative overflow-hidden bg-gradient-to-t from-darkCard via-deepBlack to-deepBlack text-center">
+        <div class="hero-glow top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="max-w-4xl mx-auto relative z-10 space-y-6">
+            <span class="text-premiumGold text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full bg-darkCard border border-premiumGold/30 shadow-md">Cupos Limitados</span>
+            <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
+                🚀 Empieza <span class="gradient-text">hoy mismo</span>
+            </h2>
+            <p class="text-gray-300 text-base sm:text-lg max-w-xl mx-auto leading-relaxed">
+                Accede al Método Netflix completo y recibe todos los bonos exclusivos incluidos por solo S/40.
+            </p>
+            <div class="py-2">
+                <span class="text-xs uppercase tracking-widest text-premiumGold font-bold block mb-1">🔥 Oferta especial por hoy</span>
+                <span class="text-5xl font-black text-white">S/40</span>
+            </div>
+            <div class="pt-4">
+                <a href="https://wa.me/51927501546?text=Hola,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20M%C3%A9todo%20Netflix%20a%20S/40." target="_blank" class="btn-gradient text-white font-black text-lg sm:text-xl px-12 py-5 rounded-2xl shadow-2xl inline-flex items-center justify-center gap-3 border border-premiumGold/40">
+                    <i class="fa-solid fa-rocket text-xl"></i> 📲 QUIERO MI ACCESO AHORA
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div class="fixed bottom-6 right-6 z-50">
+        <a href="https://wa.me/51927501546?text=Hola,%20quiero%20m%C3%A1s%20informaci%C3%B3n%20sobre%20el%20M%C3%A9todo%20Netflix%20a%20S/40." target="_blank" class="bg-green-600 hover:bg-green-500 text-white p-4 rounded-full shadow-2xl flex items-center gap-3 transition-all duration-300 hover:scale-110 border border-white/20 animate-bounce">
+            <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
+            <span class="hidden sm:inline font-bold text-sm pr-2 tracking-wide">📲 ESCRIBIR POR WHATSAPP</span>
+        </a>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="py-8 px-4 text-center text-xs text-gray-500 border-t border-white/5">
+        <p>© 2026 Método Netflix. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Scripts Interactivos -->
+    <script>
+        // Acordeón para Preguntas Frecuentes
+        const faqBtns = document.querySelectorAll('.faq-btn');
+        faqBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const content = btn.nextElementSibling;
+                const icon = btn.querySelector('i');
+                
+                content.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            });
+        });
+
+        // Contador Regresivo en tiempo real (5 horas simuladas)
+        function startCountdown() {
+            let totalSeconds = 5 * 3600 + 42 * 60 + 19;
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+
+            setInterval(() => {
+                if (totalSeconds > 0) {
+                    totalSeconds--;
+                    const h = Math.floor(totalSeconds / 3600);
+                    const m = Math.floor((totalSeconds % 3600) / 60);
+                    const s = totalSeconds % 60;
+
+                    if(hoursEl) hoursEl.textContent = String(h).padStart(2, '0');
+                    if(minutesEl) minutesEl.textContent = String(m).padStart(2, '0');
+                    if(secondsEl) secondsEl.textContent = String(s).padStart(2, '0');
+                }
+            }, 1000);
+        }
+        startCountdown();
+    </script>
+</body>
+</html>
