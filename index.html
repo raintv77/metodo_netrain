@@ -102,35 +102,12 @@
 </head>
 <body class="bg-bgLight text-textDark antialiased">
 
-    <!-- Chosen Palette: Soft Warm Light Neutral (#F8FAFC) background with Netflix Red (#E50914) & Warm Gold (#D97706) Accents -->
-
-    <!-- Application Structure Plan:
-        1. Promotional Top Banner: High-visibility urgency notification highlighting the S/59.90 special offer vs S/120 normal price.
-        2. Hero Section: Concise pitch, clear price comparative badge (S/60.10 instantaneous savings), real-time JavaScript countdown timer, clean graphic showcase with robust fallbacks, and primary WhatsApp CTA.
-        3. Financial Value & Savings Interactive Chart: Chart.js visualization comparing regular price (S/120), offer price (S/59.90), and direct savings (S/60.10), alongside interactive value breakdowns.
-        4. Training Modules Grid: 6 structured feature cards detailing step-by-step videos, zero-experience approach, 24/7 support, and account acquisition strategy.
-        5. Detailed Learning Outcomes: Interactive checklist allowing users to review practical skills gained.
-        6. Comprehensive Offer Summary Section: Dark contrast callout box detailing full course contents + 4 free platform bonus methods.
-        7. Included Free Bonuses: Dedicated visual cards for Max, Disney+, Spotify, and Crunchyroll methods with hover interaction.
-        8. Interactive FAQ Accordion: JavaScript-driven toggle accordions addressing payment methods, immediate delivery, experience requirements, and bonus inclusions.
-        9. Fixed Floating Action Trigger: Direct WhatsApp conversion button for real-time enrollment inquiries.
-    -->
-
-    <!-- Visualization & Content Choices:
-        - Chart.js Canvas Bar Visualization: Displays Regular Price (S/120), Offer Price (S/59.90), and Net Savings (S/60.10) to ground the user's decision in tangible financial logic.
-        - Countdown Timer Script: Live JavaScript timer driving conversions through real-time scarcity.
-        - Interactive FAQ Accordion: Vanilla JavaScript toggling class lists without reloads.
-        - Conversational WhatsApp Buttons: Pre-formatted inquiry links encoded with S/59.90 registration details.
-    -->
-
-    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
-
     <!-- BARRA ENCABEZADO PROMOCIONAL -->
     <div class="fixed top-0 left-0 right-0 z-50 bg-gradient-to-r from-red-800 via-brandRed to-red-800 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-semibold shadow-lg">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 sm:gap-6">
             <span class="flex items-center gap-1.5"><i class="fa-solid fa-fire text-yellow-300 animate-bounce"></i> <strong>PROMOCIÓN ESPECIAL HOY</strong></span>
             <span class="line-through opacity-80">Precio normal: S/120</span>
-            <span class="bg-white text-brandRed px-3 py-0.5 rounded-full font-black shadow-sm animate-pulse">🔥 HOY SOLO: S/59.90</span>
+            <span class="bg-white text-brandRed px-3 py-0.5 rounded-full font-black shadow-sm animate-pulse">🔥 HOY SOLO: S/45</span>
             <span class="hidden md:inline text-yellow-200">⏰ Cupos limitados por lanzamiento</span>
         </div>
     </div>
@@ -163,10 +140,10 @@
                     <div class="hidden sm:block text-slate-300 text-3xl font-light">|</div>
                     <div>
                         <span class="text-brandGold text-xs font-extrabold uppercase tracking-wider block">Inversión única hoy</span>
-                        <span class="text-4xl sm:text-5xl font-black text-brandRed">S/59.90</span>
+                        <span class="text-4xl sm:text-5xl font-black text-brandRed">S/45</span>
                     </div>
                     <div class="bg-red-100 border border-red-300 text-brandRed px-3 py-1.5 rounded-xl text-xs font-bold animate-pulse">
-                        🔥 ¡Ahorras S/60.10 hoy!
+                        🔥 ¡Ahorras S/75 hoy!
                     </div>
                 </div>
 
@@ -195,8 +172,8 @@
 
                 <!-- Botón CTA -->
                 <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
-                    <a href="https://wa.me/51927501546?text=Hola,%20quiero%20aprovechar%20la%20promo%20M%C3%A9todo%20Netflix%20a%20S/59.90.%20M%C3%A1ndame%20el%20m%C3%A9todo%20de%20pago." target="_blank" class="btn-gradient text-white font-black text-base sm:text-lg px-8 py-4 rounded-2xl shadow-xl flex items-center justify-center gap-3 text-center border border-red-500">
-                        <i class="fa-solid fa-rocket text-xl"></i> 🚀 QUIERO ACCEDER AHORA POR S/59.90
+                    <a href="https://wa.me/51927501546?text=Hola,%20quiero%20aprovechar%20la%20promo%20M%C3%A9todo%20Netflix%20a%20S/45.%20M%C3%A1ndame%20el%20m%C3%A9todo%20de%20pago." target="_blank" class="btn-gradient text-white font-black text-base sm:text-lg px-8 py-4 rounded-2xl shadow-xl flex items-center justify-center gap-3 text-center border border-red-500">
+                        <i class="fa-solid fa-rocket text-xl"></i> 🚀 QUIERO ACCEDER AHORA POR S/45
                     </a>
                 </div>
             </div>
@@ -208,7 +185,7 @@
                         <img src="hero.png.png" 
                              alt="Método Netflix Paso a Paso Capacitación" 
                              class="w-full h-auto rounded-2xl object-cover shadow-sm" 
-                             onerror="this.onerror=null; this.src='ChatGPT Image 24 ago 2026, 05_25_21 p.m..png'; this.onerror=function(){this.src='https://placehold.co/600x400/0F172A/FFFFFF?text=Metodo+Netflix+Pro+S/59.90';};">
+                             onerror="this.onerror=null; this.src='ChatGPT Image 24 ago 2026, 05_25_21 p.m..png'; this.onerror=function(){this.src='https://placehold.co/600x400/0F172A/FFFFFF?text=Metodo+Netflix+Pro+S/45';};">
                     </div>
                 </div>
             </div>
@@ -221,8 +198,8 @@
         <div class="max-w-6xl mx-auto">
             <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
                 <span class="text-brandRed text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full bg-white border border-red-200 shadow-sm">Análisis de Valor</span>
-                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">¿Por qué aprovechar la oferta de <span class="gradient-text">S/59.90 hoy</span>?</h2>
-                <p class="text-textMuted text-sm sm:text-base">Compara la inversión promocional única de S/59.90 contra el valor comercial regular del programa completo.</p>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">¿Por qué aprovechar la oferta de <span class="gradient-text">S/45 hoy</span>?</h2>
+                <p class="text-textMuted text-sm sm:text-base">Compara la inversión promocional única de S/45 contra el valor comercial regular del programa completo.</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
@@ -254,10 +231,10 @@
                         <div class="flex items-center justify-between">
                             <div>
                                 <span class="text-xs uppercase font-bold text-brandRed block">Precio Oferta de Hoy</span>
-                                <span class="text-3xl font-black text-brandRed">S/59.90</span>
+                                <span class="text-3xl font-black text-brandRed">S/45</span>
                             </div>
-                            <a href="https://wa.me/51927501546?text=Hola,%20quiero%20aprovechar%20la%20promo%20M%C3%A9todo%20Netflix%20a%20S/59.90.%20M%C3%A1ndame%20el%20m%C3%A9todo%20de%20pago." target="_blank" class="btn-gradient text-white text-xs font-extrabold px-5 py-3 rounded-xl shadow-md">
-                                Pedir Acceso S/59.90
+                            <a href="https://wa.me/51927501546?text=Hola,%20quiero%20aprovechar%20la%20promo%20M%C3%A9todo%20Netflix%20a%20S/45.%20M%C3%A1ndame%20el%20m%C3%A9todo%20de%20pago." target="_blank" class="btn-gradient text-white text-xs font-extrabold px-5 py-3 rounded-xl shadow-md">
+                                Pedir Acceso S/45
                             </a>
                         </div>
                     </div>
@@ -370,7 +347,7 @@
         <div class="max-w-4xl mx-auto rounded-3xl p-8 sm:p-12 border border-slate-800 shadow-2xl text-center space-y-8 bg-slate-950">
 
             <span class="bg-brandRed text-white text-xs font-black px-5 py-2 rounded-full uppercase tracking-widest inline-block shadow-lg animate-pulse">
-                🔥 Oferta Especial por S/59.90
+                🔥 Oferta Especial por S/45
             </span>
 
             <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
@@ -391,13 +368,13 @@
             <div class="py-2">
                 <span class="text-slate-400 text-sm block">Precio normal: <span class="line-through font-bold">S/120</span></span>
                 <div class="text-5xl sm:text-6xl font-black text-white mt-2 tracking-tight">
-                    S/59.90 <span class="text-xs text-yellow-400 font-black uppercase tracking-widest block mt-1">Pago Único • Acceso Inmediato de por vida</span>
+                    S/45 <span class="text-xs text-yellow-400 font-black uppercase tracking-widest block mt-1">Pago Único • Acceso Inmediato de por vida</span>
                 </div>
             </div>
 
             <div>
-                <a href="https://wa.me/51927501546?text=Hola,%20quiero%20aprovechar%20la%20promo%20M%C3%A9todo%20Netflix%20a%20S/59.90.%20M%C3%A1ndame%20el%20m%C3%A9todo%20de%20pago." target="_blank" class="btn-gradient text-white font-extrabold text-lg px-12 py-5 rounded-2xl shadow-2xl inline-flex items-center justify-center gap-3 border border-red-500 w-full sm:w-auto">
-                    <i class="fa-solid fa-rocket text-xl"></i> 🚀 QUIERO MI ACCESO AHORA A S/59.90
+                <a href="https://wa.me/51927501546?text=Hola,%20quiero%20aprovechar%20la%20promo%20M%C3%A9todo%20Netflix%20a%20S/45.%20M%C3%A1ndame%20el%20m%C3%A9todo%20de%20pago." target="_blank" class="btn-gradient text-white font-extrabold text-lg px-12 py-5 rounded-2xl shadow-2xl inline-flex items-center justify-center gap-3 border border-red-500 w-full sm:w-auto">
+                    <i class="fa-solid fa-rocket text-xl"></i> 🚀 QUIERO MI ACCESO AHORA A S/45
                 </a>
             </div>
         </div>
@@ -414,7 +391,7 @@
                     🎁 Bonos Exclusivos <span class="gradient-text">Gratis</span>
                 </h2>
                 <p class="text-textMuted text-sm sm:text-base max-w-xl mx-auto">
-                    Aprovecha la promoción de S/59.90 y recibe completamente gratis los siguientes 4 métodos adicionales.
+                    Aprovecha la promoción de S/45 y recibe completamente gratis los siguientes 4 métodos adicionales.
                 </p>
             </div>
 
@@ -473,7 +450,7 @@
                         <i class="fa-solid fa-chevron-down text-brandRed transition-transform duration-300"></i>
                     </button>
                     <div class="faq-content hidden px-5 pb-5 text-sm text-textMuted leading-relaxed border-t border-slate-100 pt-3">
-                        El precio de oferta especial es de únicamente <strong>S/59.90 (soles peruanos)</strong>. Es un único pago que te otorga acceso completo e inmediato al curso y a todos los bonos adicionales.
+                        El precio de oferta especial es de únicamente <strong>S/45 (soles peruanos)</strong>. Es un único pago que te otorga acceso completo e inmediato al curso y a todos los bonos adicionales.
                     </div>
                 </div>
 
@@ -499,11 +476,11 @@
 
                 <div class="glass-card rounded-2xl overflow-hidden">
                     <button class="faq-btn w-full p-5 text-left font-semibold flex justify-between items-center text-sm sm:text-base text-slate-900 focus:outline-none hover:bg-slate-50 transition-colors">
-                        <span>¿Los bonos vienen incluidos por S/59.90?</span>
+                        <span>¿Los bonos vienen incluidos por S/45?</span>
                         <i class="fa-solid fa-chevron-down text-brandRed transition-transform duration-300"></i>
                     </button>
                     <div class="faq-content hidden px-5 pb-5 text-sm text-textMuted leading-relaxed border-t border-slate-100 pt-3">
-                        Sí, los 4 bonos (Métodos Max, Disney+, Spotify y Crunchyroll) vienen 100% incluidos sin costo adicional en el pago promocional de S/59.90.
+                        Sí, los 4 bonos (Métodos Max, Disney+, Spotify y Crunchyroll) vienen 100% incluidos sin costo adicional en el pago promocional de S/45.
                     </div>
                 </div>
             </div>
@@ -513,10 +490,10 @@
     <!-- FOOTER / CTA FINAL -->
     <footer class="py-12 px-4 text-center bg-white border-t border-slate-200">
         <div class="max-w-2xl mx-auto space-y-4">
-            <h3 class="text-2xl font-bold text-slate-900">Aprovecha la Promo de S/59.90 Antes que Expire</h3>
+            <h3 class="text-2xl font-bold text-slate-900">Aprovecha la Promo de S/45 Antes que Expire</h3>
             <p class="text-xs text-textMuted">Contacta directamente a través de nuestro soporte oficial en WhatsApp para completar tu inscripción.</p>
-            <a href="https://wa.me/51927501546?text=Hola,%20quiero%20aprovechar%20la%20promo%20M%C3%A9todo%20Netflix%20a%20S/59.90.%20M%C3%A1ndame%20el%20m%C3%A9todo%20de%20pago." target="_blank" class="btn-gradient text-white font-extrabold text-base px-8 py-4 rounded-xl shadow-lg inline-flex items-center gap-2">
-                <i class="fa-brands fa-whatsapp text-lg"></i> SOLICITAR MÉTODO DE PAGO S/59.90
+            <a href="https://wa.me/51927501546?text=Hola,%20quiero%20aprovechar%20la%20promo%20M%C3%A9todo%20Netflix%20a%20S/45.%20M%C3%A1ndame%20el%20m%C3%A9todo%20de%20pago." target="_blank" class="btn-gradient text-white font-extrabold text-base px-8 py-4 rounded-xl shadow-lg inline-flex items-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i> SOLICITAR MÉTODO DE PAGO S/45
             </a>
             <p class="text-[11px] text-slate-400 pt-6">© 2026 Método Netflix. Todos los derechos reservados.</p>
         </div>
@@ -524,9 +501,9 @@
 
     <!-- BOTÓN FLOTANTE DE WHATSAPP -->
     <div class="fixed bottom-6 right-6 z-50">
-        <a href="https://wa.me/51927501546?text=Hola,%20quiero%20aprovechar%20la%20promo%20M%C3%A9todo%20Netflix%20a%20S/59.90.%20M%C3%A1ndame%20el%20m%C3%A9todo%20de%20pago." target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white p-4 rounded-full shadow-2xl flex items-center gap-3 transition-all duration-300 hover:scale-105 border border-emerald-400">
+        <a href="https://wa.me/51927501546?text=Hola,%20quiero%20aprovechar%20la%20promo%20M%C3%A9todo%20Netflix%20a%20S/45.%20M%C3%A1ndame%20el%20m%C3%A9todo%20de%20pago." target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white p-4 rounded-full shadow-2xl flex items-center gap-3 transition-all duration-300 hover:scale-105 border border-emerald-400">
             <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
-            <span class="hidden sm:inline font-bold text-xs pr-2 tracking-wide">📲 INSCRIBIRME POR S/59.90</span>
+            <span class="hidden sm:inline font-bold text-xs pr-2 tracking-wide">📲 INSCRIBIRME POR S/45</span>
         </a>
     </div>
 
@@ -574,7 +551,7 @@
                     labels: ['Precio Regular', 'Oferta Hoy', 'Ahorro Inmediato'],
                     datasets: [{
                         label: 'Valor en Soles (S/)',
-                        data: [120, 59.90, 60.10],
+                        data: [120, 45, 75],
                         backgroundColor: [
                             '#94A3B8',
                             '#E50914',
